@@ -70,6 +70,7 @@
       height: 8px;
       border-radius: 50%;
       background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
     }
 
     h1 {
@@ -120,12 +121,13 @@
       background-color: #141418;
       color: #f4f4f5;
       font-family: inherit;
-      transition: background-color 0.2s, border-color 0.2s;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
     }
 
     .btn:hover {
       background-color: #1e1e24;
       border-color: #3f3f46;
+      transform: translateY(-1px);
     }
 
     .btn-primary {
@@ -147,10 +149,42 @@
     }
 
     .card {
+      position: relative;
       background-color: #141418;
       border: 1px solid #27272a;
       border-radius: 10px;
       padding: 1.35rem;
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--x, 50%) var(--y, 50%),
+        rgba(16, 185, 129, 0.14),
+        rgba(255, 255, 255, 0.06) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      border-color: #3f3f46;
+      transform: translateY(-2px);
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .card-tag {
@@ -323,6 +357,15 @@
   </div>
 
   <script>
+    // Brillo que sigue al ratón en cada tarjeta
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+
     const copyBtn = document.getElementById('copy-email');
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('adlerauge11@proton.me');
