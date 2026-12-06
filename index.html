@@ -9,25 +9,39 @@
   <meta name="author" content="Álvaro Adrados Rasines" />
   <meta name="robots" content="index, follow" />
   
+  <!-- Favicon personalizado (AR en estilo terminal oscuro) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2327272a' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2310b981' font-family='monospace' font-weight='bold' font-size='28'%3EAR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph & Nombre del Sitio -->
+  <meta property="og:site_name" content="Álvaro Adrados Rasines" />
   <meta property="og:title" content="Álvaro Adrados Rasines — Ingeniería Informática" />
   <meta property="og:description" content="Web personal de Álvaro Adrados Rasines." />
   <meta property="og:type" content="profile" />
 
+  <!-- Datos estructurados para Google (Identidad + Nombre del Sitio) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Álvaro Adrados Rasines",
-    "jobTitle": "Estudiante de Ingeniería Informática",
-    "email": "mailto:adlerauge11@proton.me",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Universidad de Burgos"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Álvaro Adrados Rasines",
+      "url": "https://alvaromdp.github.io/alvaroadrados.github.io/"
     },
-    "sameAs": [
-      "https://www.linkedin.com/in/alvaro-adrados-rasines/"
-    ]
-  }
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Álvaro Adrados Rasines",
+      "jobTitle": "Estudiante de Ingeniería Informática",
+      "email": "mailto:adlerauge11@proton.me",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidad de Burgos"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/alvaro-adrados-rasines/"
+      ]
+    }
+  ]
   </script>
 
   <style>
@@ -357,7 +371,6 @@
   </div>
 
   <script>
-    // Brillo que sigue al ratón en cada tarjeta
     document.querySelectorAll('.card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
